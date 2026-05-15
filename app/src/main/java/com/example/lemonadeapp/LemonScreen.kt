@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -71,12 +70,12 @@ fun LemonadeScreen(modifier: Modifier = Modifier) {
                         if (count == click) {
                             count = (2..4).random()
                             LemonadeStepByStep.LEMONADE
-                        }
-                        else {
+                        } else {
                             click++
                             LemonadeStepByStep.LEMON
                         }
                     }
+
                     LemonadeStepByStep.LEMONADE -> LemonadeStepByStep.EMPTY_GLASS
                     else -> LemonadeStepByStep.TREE
                 }
@@ -116,8 +115,7 @@ fun LemonadeItem(
 
         )
         Text(
-            stringResource(description),
-            modifier.padding(top = 24.dp)
+            stringResource(description)
         )
     }
 }
@@ -126,13 +124,11 @@ fun LemonadeItem(
 @Composable
 fun LemonadeItemPreview() {
     LemonadeAppTheme {
-        Column() {
-            LemonadeItem(
-                R.drawable.lemon_tree,
-                R.string.lemon_tree_content_description,
-                R.string.tap_lemon_tree,
-                modifier = Modifier
-            )
-        }
+        LemonadeItem(
+            R.drawable.lemon_tree,
+            R.string.lemon_tree_content_description,
+            R.string.tap_lemon_tree,
+            modifier = Modifier
+        )
     }
 }
